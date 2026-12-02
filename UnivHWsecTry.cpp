@@ -408,16 +408,197 @@ int main() {
 	return 0;
 }
 
-//2
+//2 3 4
 int main() {
-	int n, m;
+	int n, m, a, n1, m1;
 	cout << "n = "; cin >> n; cout << "\n";
-	int** mas1 = new * int[n];
-	int** mas2 = new * int[n];
+	cout << "m = "; cin >> m; cout << "\n";
+	int** mas1 = new int* [n];
+
+	cout << "n1 = "; cin >> n1; cout << "\n";
+	cout << "m1 = "; cin >> m1; cout << "\n";
+	int** mas2 = new int* [n1];
 
 	for (int i = 0; i < n; i++) {
-		cout<<"Введите значения "<< строки:"
-		cin > m;
-		mas1[i] = m;
+		mas1[i] = new int[m];
 	}
+	for (int i = 0; i < n1; i++) {
+		mas2[i] = new int[m1];
+	}
+	//Vvodim
+
+	cout << "Введи значения mas1: \n";
+	for (int i = 0; i < n; i++) {
+		for (int j = 0; j < m; j++) {
+			cin >> a;
+			mas1[i][j] = a;
+		}
+	}
+
+	cout << "Введи значения mas2: \n";
+	for (int i = 0; i < n1; i++) {
+		for (int j = 0; j < m1; j++) {
+			cin >> a;
+			mas2[i][j] = a;
+		}
+	}
+
+	//smotrim
+	cout << "mas1: " << endl;
+	for (int i = 0; i < n; i++) {
+		for (int j = 0; j < m; j++) {
+			cout << mas1[i][j] << ' ';
+		}
+		cout << endl;
+	}
+
+	cout << "mas2: " << endl;
+	for (int i = 0; i < n1; i++) {
+		for (int j = 0; j < m1; j++) {
+			cout << mas2[i][j] << ' ';
+		}
+		cout << endl;
+	}
+	cout << endl;
+
+	//сложение матриц
+
+	//чистый вывод без создания матрицы masplus
+	if (n == n1 and m == m1) {
+		cout << "mas1+mas2: \n";
+		for (int i = 0; i < n; i++) {
+			for (int j = 0; j < m; j++) {
+				cout << mas1[i][j] + mas2[i][j] << ' ';
+			}
+			cout << endl;
+		}
+	}
+	else
+		cout << "Не могу сложить\n\n";
+
+	// //вывод с созданием masplus
+	// int** masplus = nullptr;
+
+	// if (n == n1 and m == m1) {
+	// 	// 2. Выделяем память и заполняем
+	// 	masplus = new int* [n];
+	// 	for (int i = 0; i < n; i++)
+	// 		masplus[i] = new int[m];
+
+	// 	for (int i = 0; i < n; i++)
+	// 		for (int j = 0; j < m; j++)
+	// 			masplus[i][j] = mas1[i][j] + mas2[i][j];
+	// }
+	// else
+	// 	cout << "Не могу сложить\n\n";
+
+	// cout << "masplus: \n";
+	// for (int i = 0; i < n; i++) {
+	// 	for (int j = 0; j < m; j++) {
+	// 		cout << masplus[i][j] << ' ';
+	// 	}
+	// 	cout << "\n";
+	// }
+	// cout<<'\n';
+
+	//умножение 
+
+	if (m == n1) {
+		cout << "masum: \n";
+		for (int i = 0; i < n; i++) {
+			for (int j = 0; j < m1; j++) {
+				int s = 0;
+				for (int k = 0; k < m1; k++) {
+					s += mas1[i][k] * mas2[k][j];
+				}
+				cout << s << ' ';
+			}
+			cout << endl;
+		}
+	}
+	else
+		cout << "Не могу умножить \n \n";
+
+	//3
+	for (int i = 0; i < n; i++) {
+		for (int d = 0; d < m - 1; d++) {
+			for (int j = 0; j < m - 1 - d; j++) {
+				if (mas1[i][j] > mas1[i][j + 1]) {
+					swap(mas1[i][j], mas1[i][j + 1]);
+				}
+			}
+		}
+	}
+	cout << "mas1: " << endl;
+	for (int i = 0; i < n; i++) {
+		for (int j = 0; j < m; j++) {
+			cout << mas1[i][j] << ' ';
+		}
+		cout << endl;
+	}
+
+	//4
+
+	for (int i = 0; i < n1; i++) {
+		if (i % 2 != 0) {
+			for (int j = m1-1; j>=0; j--) {
+				cout << mas2[i][j] << ' ';
+			}
+			cout << endl;
+		}
+		else {
+			for (int j = 0; j < m1; j++)
+				cout << mas2[i][j] << ' ';
+			cout << endl;
+		}
+	}
+
+
+	delete[] mas1;
+	mas1 = nullptr;
+	delete[] mas2;
+	mas2 = nullptr;
+	// delete[] masplus;
+	// masplus = nullptr;
+	return 0;
+}
+
+//5
+
+int main() {
+	int n, m, a;
+	cout << "n = "; cin >> n; cout << "\n";
+	cout << "m = "; cin >> m; cout << "\n";
+	int** mas1 = new int* [n];
+
+	for (int i = 0; i < n; i++) {
+		mas1[i] = new int[m];
+	}
+
+	cout << "Введи значения mas1: \n";
+	for (int i = 0; i < n; i++) {
+		for (int j = 0; j < m; j++) {
+			cin >> a;
+			mas1[i][j] = a;
+		}
+	}
+	cout << "\nОтвет:\n";
+	double sr = 0;
+	int k = 0;
+	for (int j = 0; j < m; j++) {
+		k = 0;
+		sr = 0;
+		for (int i = 0; i < n; i++) {
+			sr += mas1[i][j];
+		}
+		sr /= n;
+		for (int i = 0; i < n; i++) {
+			if (mas1[i][j] > sr) {
+				k++;
+			}
+		}
+		cout << k << ' ';
+	}
+	
+	return 0;
 }
